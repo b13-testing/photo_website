@@ -1,31 +1,17 @@
-# Noir & Light Photography
+# Noir & Light — GitHub-only photography website
 
-A static photography portfolio with Supabase-backed administration. No build step required.
+No Supabase, server, database or external dependencies. GitHub Pages serves the public site; the private studio interface uses the GitHub Contents API with a repository-scoped token. All files in a public repository, including unlisted images and history, are public. Never upload confidential photos.
 
-## Deploy on GitHub Pages
-1. Extract this ZIP. Create a GitHub repository, then upload the contents of the extracted folder (including `.github/workflows/pages.yml` if using Actions). The index.html must be at repository root.
-2. In Settings > Pages choose Deploy from a branch, main, /(root). Alternatively choose GitHub Actions to use the included workflow. Do not use both approaches.
-3. Visit the URL displayed in Settings > Pages. Demo mode works without a backend.
+## Setup
+1. Create a public GitHub repository, e.g. photography-website. Upload the contents of this ZIP to its root (including images). Commit to main.
+2. Settings > Pages > Deploy from a branch > main > / (root) > Save. Wait for deployment.
+3. Visit https://YOUR-USERNAME.github.io/photography-website/ and append admin.html for the studio.
+4. In GitHub account Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token. Select the repository owner, only the photography repository, and repository permissions Contents: Read and write (Metadata read is automatic). Set an expiry. Organization approval may be required. Never use a broad token or commit a token.
+5. Open admin.html, enter owner, repository name, main, and token. Connect. Upload photos, set collections, edit, publish or delete. Changes are committed directly to GitHub and become visible after Pages rebuilds. Disconnect when finished. Token is not stored across reloads. Branch rules must allow the token owner to commit.
+6. Set your public email in the dashboard. Contact uses the visitor's email application; no server-side form or checkout. Replace branding and biography in index.html and admin.html; demo illustrations can be removed through the dashboard. Hero uses first published photo.
 
-## Enable real uploads and enquiries
-1. Create a project at https://supabase.com/dashboard.
-2. In Authentication > Users create an administrator with a strong password and confirmed email. Disable public signups in Authentication settings.
-3. Run setup.sql in the SQL Editor of the new project. Then run the final commented INSERT separately with your actual administrator email, removing the comment prefix. Verify one row is inserted.
-4. In config.js set url to your project URL and anonKey to the public anon or publishable key. NEVER use a service-role or secret key. Commit and push the updated config.js.
-5. In Authentication URL configuration set Site URL to your GitHub Pages URL.
-6. Open your deployed site, open admin.html at the same site URL, sign in, upload JPEG/PNG/WebP images. Photos are converted to WebP, maximum 2400 pixels on the longest side. Original files are not retained; keep backups.
-7. Test upload, publish, unlist, delete, logout, anonymous gallery viewing and enquiry submission. Enquiries are read in Studio; no email notifications are configured.
+## Limitations and verification
+GitHub Pages is static: the admin HTML is public, but repository writes require GitHub authorization. Unlisted photos are not private. Deleted files may remain in Git history and caches. GitHub Pages usage limits and terms apply; this is a portfolio, not an e-commerce service. Uploads are resized to 2400px and converted to JPEG; keep originals elsewhere. Upload one administrator at a time; concurrent edits can cause conflicts. A failed metadata commit may leave an orphan image in the repository; remove it manually. GitHub may throttle large batches. Live deployment and token permissions must be tested on your repository. For local preview use python -m http.server 8000 and open localhost:8000 (not file://).
 
-## Customize
-Replace the brand and biography in index.html. Replace images/hero.svg and images/about.svg with your own images and change the matching URLs in style.css. Demo gallery illustrations disappear when connected to Supabase. Categories are created by entering a collection name during upload.
-
-## Launch checklist and limitations
-- This is a deployable starter, not an independently audited production system. Backend integration has not been live-tested. Test on your own project before launch.
-- The storage bucket is public: unlisting removes a photo from the gallery but does not revoke its direct URL. Do not upload confidential client photos. Private galleries require a separate private bucket and authorization design.
-- Public enquiry submission needs server-side CAPTCHA/rate limiting before a high-traffic launch. Add a privacy notice and retention process appropriate to your jurisdiction.
-- Print purchase enquiries are supported, not checkout or payment processing.
-- No domain, paid hosting, automatic backups, email notifications or analytics are provisioned. Monitor storage quotas and keep independent backups.
-- External Google Fonts and pinned Supabase CDN library require internet access. Consider self-hosting dependencies and setting a restrictive CSP for production.
-
-## Separate public and administrator pages
-Visitors use index.html (or the root URL). The photographer uses admin.html. There is no admin link in public navigation. The admin URL is not a security boundary; Supabase authentication and row-level policies enforce access.
+## Demo account
+Open admin.html and sign in with username admin and password StudioDemo2026! . This is a public demonstration credential, not security. Demo uploads, edits and deletes are temporary and disappear on logout or reload. To publish, disconnect and use Live publishing with your own repository-scoped GitHub token.
