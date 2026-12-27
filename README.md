@@ -1,17 +1,10 @@
-# Noir & Light — GitHub-only photography website
+# Photography — GitHub edition 7
+Target: b13-testing/photo_website, main branch.
 
-No Supabase, server, database or external dependencies. GitHub Pages serves the public site; the private studio interface uses the GitHub Contents API with a repository-scoped token. All files in a public repository, including unlisted images and history, are public. Never upload confidential photos.
+BACK UP your existing repository first. This edition replaces the sample portfolio with 17 supplied photographs. Upload all files, including gallery.json and images/. If your live gallery has a contact email or other photos you want to retain, merge those settings or entries before replacing gallery.json. Old demo SVG files can be removed. Enable Settings > Pages > Deploy from a branch > main > /(root).
 
-## Setup
-1. Create a public GitHub repository, e.g. photography-website. Upload the contents of this ZIP to its root (including images). Commit to main.
-2. Settings > Pages > Deploy from a branch > main > / (root) > Save. Wait for deployment.
-3. Visit https://YOUR-USERNAME.github.io/photography-website/ and append admin.html for the studio.
-4. In GitHub account Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token. Select the repository owner, only the photography repository, and repository permissions Contents: Read and write (Metadata read is automatic). Set an expiry. Organization approval may be required. Never use a broad token or commit a token.
-5. Open admin.html, enter owner, repository name, main, and token. Connect. Upload photos, set collections, edit, publish or delete. Changes are committed directly to GitHub and become visible after Pages rebuilds. Disconnect when finished. Token is not stored across reloads. Branch rules must allow the token owner to commit.
-6. Set your public email in the dashboard. Contact uses the visitor's email application; no server-side form or checkout. Replace branding and biography in index.html and admin.html; demo illustrations can be removed through the dashboard. Hero uses first published photo.
+Open https://b13-testing.github.io/photo_website/admin.html. Create a fine-grained personal access token at https://github.com/settings/personal-access-tokens/new restricted to photo_website with Contents read/write and Metadata read. Enter it in the admin login. No demo login exists. Token is held in memory until logout/reload; never commit it. Repository write access is required; token permissions are enforced by GitHub on each write.
 
-## Limitations and verification
-GitHub Pages is static: the admin HTML is public, but repository writes require GitHub authorization. Unlisted photos are not private. Deleted files may remain in Git history and caches. GitHub Pages usage limits and terms apply; this is a portfolio, not an e-commerce service. Uploads are resized to 2400px and converted to JPEG; keep originals elsewhere. Upload one administrator at a time; concurrent edits can cause conflicts. A failed metadata commit may leave an orphan image in the repository; remove it manually. GitHub may throttle large batches. Live deployment and token permissions must be tested on your repository. For local preview use python -m http.server 8000 and open localhost:8000 (not file://).
+Select JPEG/PNG/WebP images under 20 MB, enter collection and optional title, keep Publish immediately checked and upload. Images and gallery metadata are committed to main. Check https://github.com/b13-testing/photo_website/actions for deployment completion, then refresh the public gallery. If an earlier upload left images without gallery entries, use Find unregistered images and confirm publication. This only scans the top-level images folder and registers JPEG/PNG/WebP files. Do not use it for private images.
 
-## Demo account
-Open admin.html and sign in with username admin and password StudioDemo2026! . This is a public demonstration credential, not security. Demo uploads, edits and deletes are temporary and disappear on logout or reload. To publish, disconnect and use Live publishing with your own repository-scoped GitHub token.
+Public site: https://b13-testing.github.io/photo_website/ . Contact uses email. All repository images and history are public, including unlisted/deleted images. No confidential galleries or payment processing. GitHub Pages is static; no independent username/password account is possible without a backend. Live API and deployment must be tested with your own token. The duplicate moon upload is included only once.

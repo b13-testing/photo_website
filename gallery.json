@@ -1,1 +1,124 @@
-{"email":"","photos":[{"id":"demo0","path":"images/demo0.svg","title":"Quiet horizons","category":"Landscapes","published":true},{"id":"demo1","path":"images/demo1.svg","title":"Soft light","category":"Portraits","published":true},{"id":"demo2","path":"images/demo2.svg","title":"After the rain","category":"Nature","published":true},{"id":"demo3","path":"images/demo3.svg","title":"Stillness","category":"Landscapes","published":true},{"id":"demo4","path":"images/demo4.svg","title":"In between","category":"Portraits","published":true},{"id":"demo5","path":"images/demo5.svg","title":"Golden hour","category":"Nature","published":true}]}
+{
+  "email": "",
+  "photos": [
+    {
+      "id": "golden-horizon",
+      "path": "images/golden-horizon.webp",
+      "title": "Golden Horizon",
+      "category": "Landscapes",
+      "published": true
+    },
+    {
+      "id": "where-land-meets-sea",
+      "path": "images/where-land-meets-sea.webp",
+      "title": "Where Land Meets Sea",
+      "category": "Landscapes",
+      "published": true
+    },
+    {
+      "id": "golden-moon",
+      "path": "images/golden-moon.webp",
+      "title": "Golden Moon",
+      "category": "Sky & Celestial",
+      "published": true
+    },
+    {
+      "id": "two-ways-to-fly",
+      "path": "images/two-ways-to-fly.webp",
+      "title": "Two Ways to Fly",
+      "category": "Sky & Celestial",
+      "published": true
+    },
+    {
+      "id": "wings-of-victory",
+      "path": "images/wings-of-victory.webp",
+      "title": "Wings of Victory",
+      "category": "Architecture & Heritage",
+      "published": true
+    },
+    {
+      "id": "through-the-timber",
+      "path": "images/through-the-timber.webp",
+      "title": "Through the Timber",
+      "category": "Architecture & Heritage",
+      "published": true
+    },
+    {
+      "id": "lopinot-heritage",
+      "path": "images/lopinot-heritage.webp",
+      "title": "Lopinot Heritage",
+      "category": "Architecture & Heritage",
+      "published": true
+    },
+    {
+      "id": "closed-shutters",
+      "path": "images/closed-shutters.webp",
+      "title": "Closed Shutters",
+      "category": "Architecture & Heritage",
+      "published": true
+    },
+    {
+      "id": "chapel-among-the-trees",
+      "path": "images/chapel-among-the-trees.webp",
+      "title": "Chapel Among the Trees",
+      "category": "Architecture & Heritage",
+      "published": true
+    },
+    {
+      "id": "mount-st-benedict",
+      "path": "images/mount-st-benedict.webp",
+      "title": "Mount St. Benedict",
+      "category": "Architecture & Heritage",
+      "published": true
+    },
+    {
+      "id": "passage-of-light",
+      "path": "images/passage-of-light.webp",
+      "title": "Passage of Light",
+      "category": "Architecture & Heritage",
+      "published": true
+    },
+    {
+      "id": "quiet-sanctuary",
+      "path": "images/quiet-sanctuary.webp",
+      "title": "Quiet Sanctuary",
+      "category": "Architecture & Heritage",
+      "published": true
+    },
+    {
+      "id": "violet-in-the-light",
+      "path": "images/violet-in-the-light.webp",
+      "title": "Violet in the Light",
+      "category": "Nature & Flora",
+      "published": true
+    },
+    {
+      "id": "solitary-bloom",
+      "path": "images/solitary-bloom.webp",
+      "title": "Solitary Bloom",
+      "category": "Nature & Flora",
+      "published": true
+    },
+    {
+      "id": "quiet-gaze",
+      "path": "images/quiet-gaze.webp",
+      "title": "Quiet Gaze",
+      "category": "Animals",
+      "published": true
+    },
+    {
+      "id": "watchful-companion",
+      "path": "images/watchful-companion.webp",
+      "title": "Watchful Companion",
+      "category": "Animals",
+      "published": true
+    },
+    {
+      "id": "peaceful-paws",
+      "path": "images/peaceful-paws.webp",
+      "title": "Peaceful Paws",
+      "category": "Animals",
+      "published": true
+    }
+  ]
+}
